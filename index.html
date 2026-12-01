@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Travis Study Hub</title>
+  <meta name="description" content="Travis's study hub: a map of four years of uni, with every class, note, deadline, research library item and study tool in one place.">
+  <meta name="theme-color" content="#060509">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="css/styles.css?v=1">
+  <script>
+    // Apply the saved accent before first paint.
+    (function () {
+      try { var s = JSON.parse(localStorage.getItem('th:settings') || '{}'); if (s.accent) document.documentElement.style.setProperty('--accent', s.accent); } catch (e) {}
+    })();
+  </script>
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#view">Skip to content</a>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="brand">
+        <a href="#/" class="logo" aria-label="Travis Study Hub: the atlas">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-dasharray="0.1 3.2" stroke-width="2.2"><path stroke="#8FF5DA" d="M7 24c3-9 10-14 18-12s9 9 4 13-14 6-18 3"/><path stroke="#8FF5DA" d="M13 23c2-5 6-7 10-6s4 4 1 6-8 3-11 0"/><path stroke="#9F72F5" d="M8 29v5M14 31v4M21 31v5M28 29v5"/></g></svg>
+          <span class="brand-text"><span class="brand-name">Travis</span><span class="brand-sub">Study Hub</span></span>
+        </a>
+        <button class="icon-btn close-nav i-x" id="closeNav" type="button" aria-label="Close menu"></button>
+      </div>
+      <div class="side-actions">
+        <button class="side-search" id="sideSearch" type="button"><span class="i-search"></span><span>Search</span><kbd>⌘K</kbd></button>
+        <button class="btn btn-primary side-add" id="quickAdd" type="button"><span class="i-plus"></span><span>Add deadline</span></button>
+      </div>
+      <nav class="side-nav" id="sideNav"></nav>
+      <div class="side-scroll">
+        <section class="side-group" id="sideCourses"></section>
+        <section class="side-group" id="sideRecent"></section>
+      </div>
+      <div class="side-foot">
+        <a href="#/tools/focus" class="timer-pill" id="timerPill" hidden></a>
+        <a href="#/settings" class="nav-link" data-route="settings"><span class="i-settings"></span><span>Settings</span></a>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+
+    <div class="main">
+      <header class="mobilebar">
+        <button class="icon-btn i-menu" id="menuBtn" type="button" aria-label="Open menu"></button>
+        <a href="#/" class="mb-brand">Travis <span>Study Hub</span></a>
+        <button class="icon-btn i-search" id="topSearch" type="button" aria-label="Search"></button>
+      </header>
+      <div class="atlas-stage" id="atlas"><p class="atlas-loading">Drawing the coastlines…</p></div>
+      <main id="view" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- Search palette -->
+  <div class="palette" id="palette" hidden>
+    <div class="palette-box" role="dialog" aria-modal="true" aria-label="Search the study hub">
+      <div class="palette-input">
+        <span class="i-search"></span>
+        <input id="paletteInput" type="search" placeholder="Search classes, notes, deadlines, the library…" autocomplete="off" spellcheck="false">
+        <kbd>Esc</kbd>
+      </div>
+      <div class="palette-results" id="paletteResults" role="listbox"></div>
+    </div>
+  </div>
+
+  <dialog id="dlg" class="dlg"></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/vendor/marked.min.js"></script>
+  <script src="js/vendor/purify.min.js"></script>
+  <script src="js/vendor/pdf.min.js"></script>
+  <script src="js/core.js?v=1"></script>
+  <script src="js/ui.js?v=1"></script>
+  <script src="js/views-home.js?v=1"></script>
+  <script src="js/views-calendar.js?v=1"></script>
+  <script src="js/views-course.js?v=1"></script>
+  <script src="js/views-library.js?v=1"></script>
+  <script src="js/views-tools.js?v=1"></script>
+  <script src="js/views-misc.js?v=1"></script>
+  <script src="js/app.js?v=1"></script>
+</body>
+</html>
